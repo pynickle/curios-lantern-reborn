@@ -11,7 +11,7 @@
         "@semantic-release/release-notes-generator": "^15.0.1",
         "conventional-changelog-conventionalcommits": "^10.4.3",
         "semantic-release": "^26.0.3",
-        "semantic-release-minecraft": "^2.5.1",
+        "semantic-release-minecraft": "^2.5.2",
       },
     },
   },
@@ -436,7 +436,7 @@
 
     "semantic-release": ["semantic-release@26.0.3", "", { "dependencies": { "@semantic-release/commit-analyzer": "^14.0.0", "@semantic-release/core": "^1.0.0", "@semantic-release/github": "^13.0.0", "@semantic-release/npm": "^14.0.0", "@semantic-release/release-notes-generator": "^15.0.0", "debug": "^4.0.0", "execa": "^10.0.0", "find-versions": "^6.0.0", "lodash-es": "^4.17.21", "marked": "^15.0.0", "marked-terminal": "^7.3.0", "semver": "^7.3.2", "yargs": "^18.0.0" }, "bin": { "semantic-release": "bin/semantic-release.js" } }, "sha512-OldOfhbtbrObJDHX4HS8GCTPa1icwfmod/gDJt1xyGI3OzS76tGZ9oZ8ar1MIB9dZH70VhlJT78Q8A6aC8PHdg=="],
 
-    "semantic-release-minecraft": ["semantic-release-minecraft@2.5.1", "", { "dependencies": { "axios": "^1.22.0", "form-data": "^4.0.7", "glob": "^15.0.9" }, "peerDependencies": { "semantic-release": ">=18.0.0" } }, "sha512-sHwzAc/Ljx146HDbYRiD2gyLvdpnHlW+WppagkGvXyx5/X5qz1b1Yf0JgFikVzOIafdbAIgcC+AFE5UTlJLvxQ=="],
+    "semantic-release-minecraft": ["semantic-release-minecraft@2.5.2", "", { "dependencies": { "axios": "^1.22.0", "form-data": "^4.0.7", "glob": "^15.0.9" }, "peerDependencies": { "semantic-release": ">=18.0.0" } }, "sha512-6H6Qxdz4Fz2ftEe09qYSbzhfbNKS76QCTZRociNtHT84T9ycakkyPLo01mLx+FkDBxhYCUTEBHwvf0ZUGnPKng=="],
 
     "semver": ["semver@7.8.6", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw=="],
 
