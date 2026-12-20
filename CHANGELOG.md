@@ -1,3 +1,18 @@
+## [2.0.0](https://github.com/pynickle/curios-lantern-reborn/compare/v1.0.0...v2.0.0) (2026-12-20)
+
+### ⚠ BREAKING CHANGES
+
+* port to 26.1.2
+
+### ✨ Features
+
+* port to 26.1.2 ([3bd5925](https://github.com/pynickle/curios-lantern-reborn/commit/3bd59254b924c815e439d22c6f7d9665d20b24bf))
+
+### 🐛 Bug Fixes
+
+* address standards review findings for 26.1.2 port ([6339b9f](https://github.com/pynickle/curios-lantern-reborn/commit/6339b9f0bb98babf0570249dc47eb8deac35e292))
+* **fabric:** prevent duplicate hip lantern rendering with Trinkets Updated ([164dbc5](https://github.com/pynickle/curios-lantern-reborn/commit/164dbc50df19b4ffd175af0b173f0375abd64106))
+
 ## 1.0.0 (2026-12-20)
 
 ### ✨ Features
