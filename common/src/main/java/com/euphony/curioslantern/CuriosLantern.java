@@ -14,10 +14,6 @@ public final class CuriosLantern {
     private CuriosLantern() {
     }
 
-    public static void init() {
-        config();
-    }
-
     public static CuriosLanternConfig config() {
         CuriosLanternConfig current = config;
         if (current == null) {
@@ -31,14 +27,5 @@ public final class CuriosLantern {
             }
         }
         return current;
-    }
-
-    public static CuriosLanternConfig reloadConfig() {
-        synchronized (CuriosLantern.class) {
-            Path configFile = Platform.getConfigDirectory().resolve(CONFIG_FILE_NAME);
-            CuriosLanternConfig loaded = CuriosLanternConfig.loadOrCreate(configFile);
-            config = loaded;
-            return loaded;
-        }
     }
 }

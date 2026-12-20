@@ -13,8 +13,10 @@ import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.MultiPartBakedModel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -28,6 +30,9 @@ import java.util.Optional;
 
 public final class LanternHipRenderer {
     private LanternHipRenderer() {
+    }
+
+    private record EquippedLantern(ItemStack stack, SizeTier tier) {
     }
 
     public static void renderEquippedLanterns(
@@ -47,54 +52,43 @@ public final class LanternHipRenderer {
             return;
         }
 
-        List<ItemStack> wearableStacks = new ArrayList<>(HipMountLayout.MAX_RENDERED_LANTERNS);
-        List<SizeTier> wearableTiers = new ArrayList<>(HipMountLayout.MAX_RENDERED_LANTERNS);
+        List<EquippedLantern> equipped = new ArrayList<>(HipMountLayout.MAX_RENDERED_LANTERNS);
         for (ItemStack stack : beltItems) {
             if (stack == null || stack.isEmpty()) {
                 continue;
             }
             Optional<SizeTier> tier = SizeTierResolver.resolve(stack);
             if (tier.isPresent()) {
-                wearableStacks.add(stack);
-                wearableTiers.add(tier.get());
-                if (wearableStacks.size() >= HipMountLayout.MAX_RENDERED_LANTERNS) {
+                equipped.add(new EquippedLantern(stack, tier.get()));
+                if (equipped.size() >= HipMountLayout.MAX_RENDERED_LANTERNS) {
                     break;
                 }
             }
         }
 
-        if (wearableStacks.isEmpty()) {
+        if (equipped.isEmpty()) {
             return;
         }
 
+        List<SizeTier> tiers = equipped.stream().map(EquippedLantern::tier).toList();
         List<HipMountLayout.HipMount> mounts = HipMountLayout.computeMounts(
-                wearableTiers,
+                tiers,
                 config.hipSide(),
                 entity.isCrouching()
         );
 
-        float bodyYawDeg = Mth.rotLerp(partialTicks, entity.yBodyRotO, entity.yBodyRot);
-        PendulumSwingMath.SwingAngles swing = PendulumSwingMath.compute(
-                config.lanternSwing(),
-                entity.xo - entity.getX(),
-                entity.yo - entity.getY(),
-                entity.zo - entity.getZ(),
-                bodyYawDeg
-        );
+        PendulumSwingMath.SwingAngles swing = computeSwing(entity, partialTicks, config.lanternSwing());
 
         Minecraft minecraft = Minecraft.getInstance();
         ItemRenderer itemRenderer = minecraft.getItemRenderer();
         BlockRenderDispatcher blockRenderer = minecraft.getBlockRenderer();
 
         for (int i = 0; i < mounts.size(); i++) {
-            ItemStack stack = wearableStacks.get(i);
-            HipMountLayout.HipMountTransform transform = mounts.get(i).transform();
             renderSingleLantern(
                     entity,
-                    stack,
-                    transform,
+                    equipped.get(i).stack(),
+                    mounts.get(i).transform(),
                     swing,
-                    config.lanternSwing(),
                     poseStack,
                     bufferSource,
                     packedLight,
@@ -104,12 +98,40 @@ public final class LanternHipRenderer {
         }
     }
 
+    private static PendulumSwingMath.SwingAngles computeSwing(
+            LivingEntity entity,
+            float partialTicks,
+            boolean swingEnabled
+    ) {
+        if (!swingEnabled) {
+            return PendulumSwingMath.SwingAngles.ZERO;
+        }
+
+        double dx;
+        double dy;
+        double dz;
+        if (entity instanceof Player player) {
+            dx = Mth.lerp(partialTicks, player.xCloakO, player.xCloak)
+                    - Mth.lerp(partialTicks, player.xo, player.getX());
+            dy = Mth.lerp(partialTicks, player.yCloakO, player.yCloak)
+                    - Mth.lerp(partialTicks, player.yo, player.getY());
+            dz = Mth.lerp(partialTicks, player.zCloakO, player.zCloak)
+                    - Mth.lerp(partialTicks, player.zo, player.getZ());
+        } else {
+            dx = entity.xo - entity.getX();
+            dy = entity.yo - entity.getY();
+            dz = entity.zo - entity.getZ();
+        }
+
+        float bodyYawDeg = Mth.rotLerp(partialTicks, entity.yBodyRotO, entity.yBodyRot);
+        return PendulumSwingMath.compute(true, dx, dy, dz, bodyYawDeg);
+    }
+
     private static void renderSingleLantern(
             LivingEntity entity,
             ItemStack stack,
             HipMountLayout.HipMountTransform transform,
             PendulumSwingMath.SwingAngles swing,
-            boolean swingEnabled,
             PoseStack poseStack,
             MultiBufferSource bufferSource,
             int packedLight,
@@ -119,8 +141,10 @@ public final class LanternHipRenderer {
         poseStack.pushPose();
         poseStack.translate(transform.x(), transform.y(), transform.z());
         poseStack.mulPose(Axis.XP.rotationDegrees(180.0f));
-        if (swingEnabled) {
+        if (swing.pitchXDeg() != 0.0f) {
             poseStack.mulPose(Axis.XP.rotationDegrees(swing.pitchXDeg()));
+        }
+        if (swing.rollZDeg() != 0.0f) {
             poseStack.mulPose(Axis.ZP.rotationDegrees(swing.rollZDeg()));
         }
         poseStack.scale(transform.scale(), transform.scale(), transform.scale());
@@ -132,16 +156,27 @@ public final class LanternHipRenderer {
                 state = state.setValue(LanternBlock.HANGING, true);
             }
             BakedModel lanternModel = blockRenderer.getBlockModel(state);
-            itemRenderer.render(
-                    stack,
-                    ItemDisplayContext.HEAD,
-                    false,
-                    poseStack,
-                    bufferSource,
-                    packedLight,
-                    OverlayTexture.NO_OVERLAY,
-                    lanternModel
-            );
+            if (lanternModel instanceof MultiPartBakedModel) {
+                poseStack.translate(-0.5f, -0.5f, -0.5f);
+                blockRenderer.renderSingleBlock(
+                        state,
+                        poseStack,
+                        bufferSource,
+                        packedLight,
+                        OverlayTexture.NO_OVERLAY
+                );
+            } else {
+                itemRenderer.render(
+                        stack,
+                        ItemDisplayContext.HEAD,
+                        false,
+                        poseStack,
+                        bufferSource,
+                        packedLight,
+                        OverlayTexture.NO_OVERLAY,
+                        lanternModel
+                );
+            }
         } else {
             itemRenderer.renderStatic(
                     entity,

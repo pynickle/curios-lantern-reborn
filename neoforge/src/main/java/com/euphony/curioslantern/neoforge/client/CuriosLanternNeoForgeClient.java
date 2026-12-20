@@ -12,6 +12,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 @Mod(value = CuriosLantern.MOD_ID, dist = Dist.CLIENT)
 public final class CuriosLanternNeoForgeClient {
     public CuriosLanternNeoForgeClient(IEventBus modEventBus) {
+        CuriosLantern.config();
         modEventBus.addListener(CuriosLanternNeoForgeClient::onAddLayers);
     }
 

@@ -1,5 +1,6 @@
 package com.euphony.curioslantern.config;
 
+import com.euphony.curioslantern.CuriosLantern;
 import com.euphony.curioslantern.model.HipSide;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -23,7 +24,7 @@ public record CuriosLanternConfig(
         HipSide hipSide,
         boolean hideWhenInvisible
 ) {
-    private static final Logger LOGGER = LoggerFactory.getLogger("curios_lantern");
+    private static final Logger LOGGER = LoggerFactory.getLogger(CuriosLantern.MOD_ID);
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 
     private static final CuriosLanternConfig DEFAULTS = new CuriosLanternConfig(
@@ -79,12 +80,12 @@ public record CuriosLanternConfig(
     }
 
     private static void writeAtomic(Path file, String content) {
+        Path temp = file.resolveSibling(file.getFileName() + ".tmp");
         try {
             Path parent = file.getParent();
             if (parent != null) {
                 Files.createDirectories(parent);
             }
-            Path temp = file.resolveSibling(file.getFileName() + ".tmp");
             Files.writeString(temp, content, StandardCharsets.UTF_8);
             try {
                 Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
@@ -93,6 +94,11 @@ public record CuriosLanternConfig(
             }
         } catch (IOException e) {
             LOGGER.warn("Failed to write default Curios Lantern config to {}.", file, e);
+            try {
+                Files.deleteIfExists(temp);
+            } catch (IOException cleanupError) {
+                LOGGER.debug("Failed to clean up temporary config file {}.", temp, cleanupError);
+            }
         }
     }
 

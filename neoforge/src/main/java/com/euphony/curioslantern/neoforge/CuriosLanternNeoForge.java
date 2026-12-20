@@ -6,6 +6,6 @@ import net.neoforged.fml.common.Mod;
 @Mod(CuriosLantern.MOD_ID)
 public final class CuriosLanternNeoForge {
     public CuriosLanternNeoForge() {
-        CuriosLantern.init();
+        // Common setup is data-driven; client config is initialized in CuriosLanternNeoForgeClient.
     }
 }

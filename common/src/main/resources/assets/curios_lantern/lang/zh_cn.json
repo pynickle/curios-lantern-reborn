@@ -1,7 +1,5 @@
 {
   "tag.item.curios_lantern.lanterns": "可佩戴灯笼（标准）",
   "tag.item.curios_lantern.medium_lanterns": "可佩戴灯笼（中型）",
-  "tag.item.curios_lantern.large_lanterns": "可佩戴灯笼（大型）",
-  "trinkets.slot.legs.belt": "腰带",
-  "curios.identifier.belt": "腰带"
+  "tag.item.curios_lantern.large_lanterns": "可佩戴灯笼（大型）"
 }
