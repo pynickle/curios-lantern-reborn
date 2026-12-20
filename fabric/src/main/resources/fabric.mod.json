@@ -25,7 +25,8 @@
     ]
   },
   "mixins": [
-    "curios_lantern.mixins.json"
+    "curios_lantern.mixins.json",
+    "curios_lantern.fabric.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.18.0",

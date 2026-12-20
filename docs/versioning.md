@@ -66,6 +66,7 @@ Curios Lantern Reborn maintains one dedicated Git branch per supported Minecraft
 - **Fabric Slot Provider (Trinkets Updated `4.0.1+26.1`)**:
   - Mod ID changed from `trinkets` (`5aaWibi9` / `341284`) to `trinkets_updated` (`XaT8sLP6` / `1509777`, Maven `eu.pb4:trinkets` on `https://maven.nucleoid.xyz/`).
   - Java API moved from `dev.emi.trinkets.api` to `eu.pb4.trinkets.api` (`TrinketsApi.getAttachment(entity)`, `attachment.getInventory(DefaultTrinketSlots.LEGS_BELT)`, per-slot `isVisible(i)`, and cosmetic slots via `getCosmeticItem(i)`).
+  - Trinkets Updated ships a built-in `assets/trinkets/trinkets/lantern.json` (`#minecraft:lanterns` tilted 30° on `left_leg` in `legs/belt`). Fabric-only client mixin `TrinketRenderLayerMixin` (`curios_lantern.fabric.mixins.json`) suppresses Trinkets Updated's renderer specifically for `Avatar` `legs/belt` items handled by `SizeTierResolver`, preventing duplicate lanterns while preserving non-lantern belt trinkets.
   - Data paths (`data/trinkets/entities/curios_lantern.json` and `data/trinkets/tags/item/legs/belt.json`) remain unchanged.
 - **NeoForge Slot Provider (Curios `15.0.1+26.1.2`)**:
   - `CuriosApi.getCuriosInventory(entity)`, `getStacksHandler("belt")`, `isVisible()`, `getRenders()`, and `getCosmeticStacks()` remain source-compatible; data paths (`data/curios_lantern/curios/entities/curios_lantern.json` and `data/curios/tags/item/belt.json`) remain unchanged.

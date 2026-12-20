@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.euphony.curioslantern.fabric.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "minVersion": "0.8",
+  "client": [
+    "client.TrinketRenderLayerMixin"
+  ],
+  "mixins": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

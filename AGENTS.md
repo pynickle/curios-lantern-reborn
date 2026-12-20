@@ -33,7 +33,7 @@ Verify `:fabric:remapJar` and `:neoforge:remapJar` emit zero `Cannot remap ...` 
 ## Modules & Common Layout
 
 - `common/`: Shared config, domain model, hip-mount layout, pendulum physics, shared client `RenderLayer` and client-only mixins (`curios_lantern.mixins.json`), data tags, localization, and JUnit 5 unit tests under `com.euphony.curioslantern`.
-- `fabric/`: `CuriosLanternFabric`, `CuriosLanternFabricClient`, `FabricPlatformHelper` (`META-INF/services`), Trinkets (`1.21.1`) / Trinkets Updated (`26.x`) slot activation (`data/trinkets/entities/curios_lantern.json`), and belt tag (`data/trinkets/tags/item/legs/belt.json`).
+- `fabric/`: `CuriosLanternFabric`, `CuriosLanternFabricClient`, `FabricPlatformHelper` (`META-INF/services`), Fabric client-only `TrinketRenderLayerMixin` (`curios_lantern.fabric.mixins.json`) + `TrinketsLanternRenderFilter` (suppressing Trinkets Updated's built-in lantern renderer for handled belt lanterns), Trinkets (`1.21.1`) / Trinkets Updated (`26.x`) slot activation (`data/trinkets/entities/curios_lantern.json`), and belt tag (`data/trinkets/tags/item/legs/belt.json`).
 - `neoforge/`: `CuriosLanternNeoForge`, dist-isolated `CuriosLanternNeoForgeClient` (`Dist.CLIENT`), `NeoForgePlatformHelper` (`META-INF/services`), Curios slot activation (`data/curios_lantern/curios/entities/curios_lantern.json`), and Curios belt tag (`data/curios/tags/item/belt.json`).
 
 | Package (`common`) | Responsibility |

@@ -136,6 +136,14 @@ class TagResourceIntegrityTest {
         JsonArray clientMixins = mixinConfig.getAsJsonArray("client");
         assertTrue(containsString(clientMixins, "client.AvatarRenderStateMixin"));
         assertTrue(containsString(clientMixins, "client.AvatarRendererMixin"));
+
+        Path repoRoot = findRepoRoot();
+        JsonObject fabricMixinConfig = parseFileJson(
+                repoRoot.resolve("fabric/src/main/resources/curios_lantern.fabric.mixins.json"));
+        assertEquals("JAVA_25", fabricMixinConfig.get("compatibilityLevel").getAsString());
+        assertEquals(0, fabricMixinConfig.getAsJsonArray("mixins").size(),
+                "Fabric server/common mixins array must stay empty so renderer mixins stay client-only");
+        assertTrue(containsString(fabricMixinConfig.getAsJsonArray("client"), "client.TrinketRenderLayerMixin"));
     }
 
     private static void assertReferencesAllTiers(JsonArray values) {
