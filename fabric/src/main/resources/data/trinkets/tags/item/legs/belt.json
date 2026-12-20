@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#curios_lantern:lanterns",
+    "#curios_lantern:medium_lanterns",
+    "#curios_lantern:large_lanterns"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "curios_lantern",
+  "version": "${version}",
+  "name": "Curios Lantern Reborn",
+  "description": "Equip vanilla and modded lanterns on your hip with 3D hanging renders, movement-driven pendulum swing, and seamless dynamic lighting support.",
+  "authors": [
+    "ENC_Euphony",
+    "Psilocke"
+  ],
+  "contact": {
+    "homepage": "https://github.com/pynickle/curios-lantern-reborn",
+    "sources": "https://github.com/pynickle/curios-lantern-reborn",
+    "issues": "https://github.com/pynickle/curios-lantern-reborn/issues"
+  },
+  "license": "LGPL-3.0-only",
+  "icon": "assets/curios_lantern/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.euphony.curioslantern.fabric.CuriosLanternFabric"
+    ],
+    "client": [
+      "com.euphony.curioslantern.fabric.client.CuriosLanternFabricClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.13",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "trinkets": ">=3.10.0"
+  },
+  "suggests": {
+    "lambdynamiclights": "*"
+  }
+}

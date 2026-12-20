@@ -1,0 +1,739 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:lantern",
+    "minecraft:soul_lantern",
+    {
+      "id": "#additionallanterns:amethyst_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:andesite_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:basalt_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:blackstone_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:bone_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:bricks_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:cobbled_deepslate_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:cobblestone_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:copper_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:crimson_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:dark_prismarine_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:deepslate_bricks_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:diamond_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:diorite_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:emerald_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:end_stone_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:exposed_copper_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:gold_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:granite_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:iron_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:mossy_cobblestone_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:netherite_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:normal_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:normal_nether_bricks_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:normal_sandstone_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:obsidian_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:oxidized_copper_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:prismarine_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:purpur_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:quartz_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:red_nether_bricks_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:red_sandstone_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:smooth_stone_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:stone_bricks_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:stone_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:warped_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:waxed_copper_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:waxed_exposed_copper_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:waxed_oxidized_copper_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:waxed_weathered_copper_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:weathered_copper_lanterns",
+      "required": false
+    },
+    {
+      "id": "arcanelanterns:boreal_lantern",
+      "required": false
+    },
+    {
+      "id": "arcanelanterns:brilliant_lantern",
+      "required": false
+    },
+    {
+      "id": "arcanelanterns:cloud_lantern",
+      "required": false
+    },
+    {
+      "id": "arcanelanterns:containing_lantern",
+      "required": false
+    },
+    {
+      "id": "arcanelanterns:feral_lantern",
+      "required": false
+    },
+    {
+      "id": "arcanelanterns:life_lantern",
+      "required": false
+    },
+    {
+      "id": "arcanelanterns:love_lantern",
+      "required": false
+    },
+    {
+      "id": "arcanelanterns:wailing_lantern",
+      "required": false
+    },
+    {
+      "id": "arcanelanterns:warding_lantern",
+      "required": false
+    },
+    {
+      "id": "arcanelanterns:withering_lantern",
+      "required": false
+    },
+    {
+      "id": "auroraslanterns:amethyst_lantern",
+      "required": false
+    },
+    {
+      "id": "auroraslanterns:redstone_lantern",
+      "required": false
+    },
+    {
+      "id": "mcwlights:bell_lantern",
+      "required": false
+    },
+    {
+      "id": "mcwlights:chain_lantern",
+      "required": false
+    },
+    {
+      "id": "mcwlights:covered_lantern",
+      "required": false
+    },
+    {
+      "id": "mcwlights:cross_lantern",
+      "required": false
+    },
+    {
+      "id": "mcwlights:festive_lantern",
+      "required": false
+    },
+    {
+      "id": "mcwlights:striped_lantern",
+      "required": false
+    },
+    {
+      "id": "mcwlights:tavern_lantern",
+      "required": false
+    },
+    {
+      "id": "supplementaries:redstone_lantern",
+      "required": false
+    },
+    {
+      "id": "suppsquared:brass_lantern",
+      "required": false
+    },
+    {
+      "id": "suppsquared:copper_lantern",
+      "required": false
+    },
+    {
+      "id": "suppsquared:crimson_lantern",
+      "required": false
+    },
+    {
+      "id": "#chipped:lantern",
+      "required": false
+    },
+    {
+      "id": "#chipped:soul_lantern",
+      "required": false
+    },
+    {
+      "id": "#chipped:special_lantern",
+      "required": false
+    },
+    {
+      "id": "#chipped:special_soul_lantern",
+      "required": false
+    },
+    {
+      "id": "betterend:bulb_lantern",
+      "required": false
+    },
+    {
+      "id": "betterend:iron_bulb_lantern",
+      "required": false
+    },
+    {
+      "id": "betterend:iron_bulb_lantern_black",
+      "required": false
+    },
+    {
+      "id": "betterend:iron_bulb_lantern_blue",
+      "required": false
+    },
+    {
+      "id": "betterend:iron_bulb_lantern_brown",
+      "required": false
+    },
+    {
+      "id": "betterend:iron_bulb_lantern_cyan",
+      "required": false
+    },
+    {
+      "id": "betterend:iron_bulb_lantern_gray",
+      "required": false
+    },
+    {
+      "id": "betterend:iron_bulb_lantern_green",
+      "required": false
+    },
+    {
+      "id": "betterend:iron_bulb_lantern_light_blue",
+      "required": false
+    },
+    {
+      "id": "betterend:iron_bulb_lantern_light_gray",
+      "required": false
+    },
+    {
+      "id": "betterend:iron_bulb_lantern_lime",
+      "required": false
+    },
+    {
+      "id": "betterend:iron_bulb_lantern_magenta",
+      "required": false
+    },
+    {
+      "id": "betterend:iron_bulb_lantern_orange",
+      "required": false
+    },
+    {
+      "id": "betterend:iron_bulb_lantern_pink",
+      "required": false
+    },
+    {
+      "id": "betterend:iron_bulb_lantern_purple",
+      "required": false
+    },
+    {
+      "id": "betterend:iron_bulb_lantern_red",
+      "required": false
+    },
+    {
+      "id": "betterend:iron_bulb_lantern_white",
+      "required": false
+    },
+    {
+      "id": "betterend:iron_bulb_lantern_yellow",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_bulb_lantern",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_bulb_lantern_black",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_bulb_lantern_blue",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_bulb_lantern_brown",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_bulb_lantern_cyan",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_bulb_lantern_gray",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_bulb_lantern_green",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_bulb_lantern_light_blue",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_bulb_lantern_light_gray",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_bulb_lantern_lime",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_bulb_lantern_magenta",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_bulb_lantern_orange",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_bulb_lantern_pink",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_bulb_lantern_purple",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_bulb_lantern_red",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_bulb_lantern_white",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_bulb_lantern_yellow",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_bulb_lantern",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_bulb_lantern_black",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_bulb_lantern_blue",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_bulb_lantern_brown",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_bulb_lantern_cyan",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_bulb_lantern_gray",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_bulb_lantern_green",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_bulb_lantern_light_blue",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_bulb_lantern_light_gray",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_bulb_lantern_lime",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_bulb_lantern_magenta",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_bulb_lantern_orange",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_bulb_lantern_pink",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_bulb_lantern_purple",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_bulb_lantern_red",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_bulb_lantern_white",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_bulb_lantern_yellow",
+      "required": false
+    },
+    {
+      "id": "betternether:cincinnasite_lantern_small",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:pagoda_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:black_pagoda_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_black_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_black_paper_lantern_nod",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:blue_pagoda_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_blue_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_blue_paper_lantern_nod",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:brown_pagoda_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_brown_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_brown_paper_lantern_nod",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:cyan_pagoda_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_cyan_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_cyan_paper_lantern_nod",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:gray_pagoda_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_gray_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_gray_paper_lantern_nod",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:green_pagoda_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_green_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_green_paper_lantern_nod",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:light_blue_pagoda_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_light_blue_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_light_blue_paper_lantern_nod",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:light_gray_pagoda_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_light_gray_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_light_gray_paper_lantern_nod",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:lime_pagoda_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_lime_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_lime_paper_lantern_nod",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:magenta_pagoda_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_magenta_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_magenta_paper_lantern_nod",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:orange_pagoda_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_orange_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_orange_paper_lantern_nod",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:pink_pagoda_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_pink_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_pink_paper_lantern_nod",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:purple_pagoda_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_purple_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_purple_paper_lantern_nod",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:red_pagoda_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_red_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_red_paper_lantern_nod",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:white_pagoda_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_white_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_white_paper_lantern_nod",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:yellow_pagoda_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_yellow_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "fetzisasiandeco:short_yellow_paper_lantern_nod",
+      "required": false
+    },
+    {
+      "id": "reddensstonelantern:mini_stone_lantern_dark",
+      "required": false
+    },
+    {
+      "id": "reddensstonelantern:mini_stone_lantern_light",
+      "required": false
+    },
+    {
+      "id": "reddensstonelantern:small_stone_lantern_dark",
+      "required": false
+    },
+    {
+      "id": "reddensstonelantern:small_stone_lantern_light",
+      "required": false
+    },
+    {
+      "id": "hardcore_torches:lit_lantern",
+      "required": false
+    },
+    {
+      "id": "hardcore_torches:lit_soul_lantern",
+      "required": false
+    },
+    {
+      "id": "hardcore_torches:unlit_lantern",
+      "required": false
+    },
+    {
+      "id": "hardcore_torches:unlit_soul_lantern",
+      "required": false
+    },
+    {
+      "id": "cyclic:copper_lantern",
+      "required": false
+    },
+    {
+      "id": "cyclic:copper_soul_lantern",
+      "required": false
+    },
+    {
+      "id": "cyclic:gold_lantern",
+      "required": false
+    },
+    {
+      "id": "cyclic:gold_soul_lantern",
+      "required": false
+    },
+    {
+      "id": "cyclic:netherite_lantern",
+      "required": false
+    }
+  ]
+}
