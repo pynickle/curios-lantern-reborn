@@ -1,3 +1,17 @@
+## [4.0.0](https://github.com/pynickle/curios-lantern-reborn/compare/v3.0.0...v4.0.0) (2026-12-20)
+
+### ⚠ BREAKING CHANGES
+
+* port to 26.4.1
+
+### ✨ Features
+
+* port to 26.4.1 ([2a84f41](https://github.com/pynickle/curios-lantern-reborn/commit/2a84f41405a6457a4e6c07bd39c096cfda521823))
+
+### 🐛 Bug Fixes
+
+* address standards review findings for 26.4.1 port ([acf5228](https://github.com/pynickle/curios-lantern-reborn/commit/acf5228b32d918c160383da7394acf9717b0bd58))
+
 ## [3.0.0](https://github.com/pynickle/curios-lantern-reborn/compare/v2.0.0...v3.0.0) (2026-12-20)
 
 ### ⚠ BREAKING CHANGES
