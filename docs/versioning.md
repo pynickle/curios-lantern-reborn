@@ -116,7 +116,7 @@ Curios Lantern Reborn maintains one dedicated Git branch per supported Minecraft
 ## `26.2` -> `26.4.1` API Deltas
 
 - **Vanilla Rendering (`PoseStack` / `AvatarRenderer` / `BlockModelResolver` / `ItemModelResolver`)**:
-  - `PoseStack#mulPose(Quaternionf)` was removed in `26.4`; migrated `LanternHipRenderer` to `poseStack.rotateDegrees(Axis, float)`.
+  - `PoseStack#mulPose(Quaternionfc)` was renamed to `PoseStack#rotate(Quaternionfc)` alongside `PoseStack#rotateDegrees(Axis, float)` in `26.4`; migrated `LanternHipRenderer` to `poseStack.rotateDegrees(Axis, float)`.
   - `AvatarRenderer#<init>`, `AvatarRenderer#extractRenderState`, `AvatarRenderState`, `EntityRendererProvider.Context#getBlockModelResolver`, `LivingEntityRenderer#itemModelResolver`, `BlockModelResolver#update`, `BlockModelRenderState#submit`, `ItemModelResolver#updateForLiving`, `ItemStackRenderState#submit`, `ClientAvatarState#getInterpolatedCloakX/Y/Z`, and `LanternBlock.HANGING` all remain source- and mixin-compatible.
 - **`pack.mcmeta`**: Updated dual-pack `min_format` / `max_format` to `[104, 0]` (client resource pack) through `[129, 0]` (server data pack) matching `26.4` `SharedConstants`.
 - **Metadata**:

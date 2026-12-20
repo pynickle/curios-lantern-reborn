@@ -30,7 +30,7 @@ class TagResourceIntegrityTest {
             "data/curios_lantern/tags/item/large_lanterns.json"
     );
     private static final Set<String> UNSUPPORTED_MOD_NAMESPACES = Set.of(
-            "skinnedlanterns",
+            "skinnedlanterns", // legacy Forge namespace; 26.4 Fabric release uses skinned_lanterns
             "suppsquared",
             "supplementaries",
             "chipped",
