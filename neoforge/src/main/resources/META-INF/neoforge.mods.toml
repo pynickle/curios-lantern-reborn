@@ -18,21 +18,21 @@ iconFile = "icon.png"
 [[dependencies.curios_lantern]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.2,)"
+versionRange = "[26.4,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.curios_lantern]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.2,26.3)"
+versionRange = "[26.4,26.5)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.curios_lantern]]
 modId = "curios"
 type = "required"
-versionRange = "[16.0.0,)"
+versionRange = "[18.0.0-beta,)"
 ordering = "AFTER"
 side = "BOTH"
 

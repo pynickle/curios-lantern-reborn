@@ -6,10 +6,10 @@ Multi-loader Minecraft mod (Fabric + NeoForge) built with Architectury Loom and 
 
 | Branch | Minecraft | Semver Line | Java | Gradle | Loom |
 | --- | --- | --- | --- | --- | --- |
-| `mc-1.21.1` *(initial on `master`)* | `1.21.1` | `1.x.x` | Java 21 | `8.14.8` | `dev.architectury.loom` `1.13-SNAPSHOT` (remapped) |
+| `mc-1.21.1` | `1.21.1` | `1.x.x` | Java 21 | `8.14.8` | `dev.architectury.loom` `1.13-SNAPSHOT` (remapped) |
 | `mc-26.1.2` | `26.1.2` | `2.x.x` | Java 25 | `9.9.3` | `dev.architectury.loom-no-remap` `1.17-SNAPSHOT` |
 | `mc-26.2` | `26.2` | `3.x.x` | Java 25 | `9.9.3` | `dev.architectury.loom-no-remap` `1.17-SNAPSHOT` |
-| `master` *(final target)* | `26.4`–`26.4.1` | `4.x.x` | Java 25 | `9.9.3` | `dev.architectury.loom-no-remap` `1.17-SNAPSHOT` |
+| `master` | `26.4`–`26.4.1` | `4.x.x` | Java 25 | `9.9.3` | `dev.architectury.loom-no-remap` `1.17-SNAPSHOT` |
 
 - Pin every Gradle 9 branch to Gradle `9.9.3` and Gradle 8 (`1.21.1`) to `8.14.8`.
 - See `docs/versioning.md` when porting across Minecraft versions, updating `pack.mcmeta`, updating accessory APIs, or cutting release branches.
@@ -25,7 +25,7 @@ $env:JAVA_HOME = "C:\Users\23304\.jdks\jdk-21.0.12.101-hotspot"
 
 # 26.x (Java 25)
 $env:JAVA_HOME = "D:\Program Files\Eclipse Adoptium\graalvm-jdk-25.0.3+9.1"
-.\gradlew :common:test :fabric:build :neoforge:build
+.\gradlew :common:test :fabric:test :fabric:build :neoforge:build
 ```
 
 Verify `:fabric:remapJar` and `:neoforge:remapJar` emit zero `Cannot remap ...` warnings on `1.21.1`.

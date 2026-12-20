@@ -247,34 +247,6 @@
       "required": false
     },
     {
-      "id": "mcwlights:bell_lantern",
-      "required": false
-    },
-    {
-      "id": "mcwlights:chain_lantern",
-      "required": false
-    },
-    {
-      "id": "mcwlights:covered_lantern",
-      "required": false
-    },
-    {
-      "id": "mcwlights:cross_lantern",
-      "required": false
-    },
-    {
-      "id": "mcwlights:festive_lantern",
-      "required": false
-    },
-    {
-      "id": "mcwlights:striped_lantern",
-      "required": false
-    },
-    {
-      "id": "mcwlights:tavern_lantern",
-      "required": false
-    },
-    {
       "id": "betterend:iron_bulb_lantern",
       "required": false
     },
@@ -483,199 +455,427 @@
       "required": false
     },
     {
-      "id": "fetzisasiandeco:pagoda_lantern",
+      "id": "reddensstonelantern:mini_stone_lantern_dark",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:black_pagoda_lantern",
+      "id": "reddensstonelantern:mini_stone_lantern_light",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_black_paper_lantern",
+      "id": "reddensstonelantern:small_stone_lantern_dark",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_black_paper_lantern_nod",
+      "id": "reddensstonelantern:small_stone_lantern_light",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:blue_pagoda_lantern",
+      "id": "skinned_lanterns:bee_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_blue_paper_lantern",
+      "id": "skinned_lanterns:bee_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_blue_paper_lantern_nod",
+      "id": "skinned_lanterns:blinky_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:brown_pagoda_lantern",
+      "id": "skinned_lanterns:blinky_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_brown_paper_lantern",
+      "id": "skinned_lanterns:clyde_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_brown_paper_lantern_nod",
+      "id": "skinned_lanterns:clyde_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:cyan_pagoda_lantern",
+      "id": "skinned_lanterns:creeper_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_cyan_paper_lantern",
+      "id": "skinned_lanterns:creeper_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_cyan_paper_lantern_nod",
+      "id": "skinned_lanterns:ghost_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:gray_pagoda_lantern",
+      "id": "skinned_lanterns:ghost_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_gray_paper_lantern",
+      "id": "skinned_lanterns:guardian_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_gray_paper_lantern_nod",
+      "id": "skinned_lanterns:guardian_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:green_pagoda_lantern",
+      "id": "skinned_lanterns:honey_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_green_paper_lantern",
+      "id": "skinned_lanterns:honey_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_green_paper_lantern_nod",
+      "id": "skinned_lanterns:inky_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:light_blue_pagoda_lantern",
+      "id": "skinned_lanterns:inky_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_light_blue_paper_lantern",
+      "id": "skinned_lanterns:jack_o_lantern_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_light_blue_paper_lantern_nod",
+      "id": "skinned_lanterns:jack_o_lantern_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:light_gray_pagoda_lantern",
+      "id": "skinned_lanterns:ornament_black_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_light_gray_paper_lantern",
+      "id": "skinned_lanterns:ornament_black_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_light_gray_paper_lantern_nod",
+      "id": "skinned_lanterns:ornament_blue_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:lime_pagoda_lantern",
+      "id": "skinned_lanterns:ornament_blue_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_lime_paper_lantern",
+      "id": "skinned_lanterns:ornament_brown_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_lime_paper_lantern_nod",
+      "id": "skinned_lanterns:ornament_brown_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:magenta_pagoda_lantern",
+      "id": "skinned_lanterns:ornament_cyan_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_magenta_paper_lantern",
+      "id": "skinned_lanterns:ornament_cyan_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_magenta_paper_lantern_nod",
+      "id": "skinned_lanterns:ornament_gray_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:orange_pagoda_lantern",
+      "id": "skinned_lanterns:ornament_gray_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_orange_paper_lantern",
+      "id": "skinned_lanterns:ornament_green_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_orange_paper_lantern_nod",
+      "id": "skinned_lanterns:ornament_green_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:pink_pagoda_lantern",
+      "id": "skinned_lanterns:ornament_light_blue_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_pink_paper_lantern",
+      "id": "skinned_lanterns:ornament_light_blue_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_pink_paper_lantern_nod",
+      "id": "skinned_lanterns:ornament_light_gray_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:purple_pagoda_lantern",
+      "id": "skinned_lanterns:ornament_light_gray_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_purple_paper_lantern",
+      "id": "skinned_lanterns:ornament_lime_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_purple_paper_lantern_nod",
+      "id": "skinned_lanterns:ornament_lime_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:red_pagoda_lantern",
+      "id": "skinned_lanterns:ornament_magenta_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_red_paper_lantern",
+      "id": "skinned_lanterns:ornament_magenta_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_red_paper_lantern_nod",
+      "id": "skinned_lanterns:ornament_orange_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:white_pagoda_lantern",
+      "id": "skinned_lanterns:ornament_orange_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_white_paper_lantern",
+      "id": "skinned_lanterns:ornament_pink_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_white_paper_lantern_nod",
+      "id": "skinned_lanterns:ornament_pink_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:yellow_pagoda_lantern",
+      "id": "skinned_lanterns:ornament_purple_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_yellow_paper_lantern",
+      "id": "skinned_lanterns:ornament_purple_soul_lantern_block",
       "required": false
     },
     {
-      "id": "fetzisasiandeco:short_yellow_paper_lantern_nod",
+      "id": "skinned_lanterns:ornament_red_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:ornament_red_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:ornament_white_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:ornament_white_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:ornament_yellow_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:ornament_yellow_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:pacman_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:pacman_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_black_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_black_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_blue_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_blue_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_brown_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_brown_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_cyan_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_cyan_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_gray_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_gray_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_green_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_green_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_light_blue_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_light_blue_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_light_gray_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_light_gray_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_lime_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_lime_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_magenta_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_magenta_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_orange_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_orange_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_pink_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_pink_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_purple_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_purple_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_white_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_white_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_yellow_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:paper_yellow_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:pinky_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:pinky_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:present_green_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:present_green_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:present_red_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:present_red_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:pufferfish_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:pufferfish_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:skeleton_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:skeleton_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:slime_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:slime_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:snowman_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:snowman_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:wither_skeleton_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:wither_skeleton_soul_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:zombie_lantern_block",
+      "required": false
+    },
+    {
+      "id": "skinned_lanterns:zombie_soul_lantern_block",
       "required": false
     }
   ]

@@ -30,7 +30,7 @@ Curios Lantern Reborn maintains one dedicated Git branch per supported Minecraft
 | `1.21.1` | Curios API (`9.6.1+1.21.1`) | Trinkets (`3.10.0`) | `minecraft:lantern`, `minecraft:soul_lantern` |
 | `26.1.2` | Curios API (`15.0.1+26.1.2`) | Trinkets Updated (`4.0.1+26.1`) | `#minecraft:lanterns` (includes copper lanterns) |
 | `26.2` | Curios API (`16.0.1+26.2`) | Trinkets Updated (`4.1.1+26.2`) | `#minecraft:lanterns` |
-| `26.4`–`26.4.1` | Curios API (`26.4`) | Trinkets Updated (`26.4`) | `#minecraft:lanterns` |
+| `26.4`–`26.4.1` | Curios API (`18.0.0-beta.2+26.4`) | Trinkets Updated (`4.3.1+26.4`) | `#minecraft:lanterns` |
 
 ## Verified `1.21.1` Dependency Versions
 
@@ -64,6 +64,17 @@ Curios Lantern Reborn maintains one dedicated Git branch per supported Minecraft
 | NeoForge | `26.2.0.95` | `https://maven.neoforged.net/releases/` |
 | Curios API | `16.0.1+26.2` | `https://maven.theillusivec4.top/` |
 | Trinkets Updated | `4.1.1+26.2` (`eu.pb4:trinkets`) | `https://maven.nucleoid.xyz/` |
+| JUnit 5 BOM | `5.14.5` | Maven Central |
+
+## Verified `26.4.1` Dependency Versions
+
+| Dependency | Version | Repository |
+| --- | --- | --- |
+| Fabric Loader | `0.20.1` | `https://maven.fabricmc.net/` |
+| Fabric API | `0.170.0+26.4.1` | `https://maven.fabricmc.net/` |
+| NeoForge | `26.4.1.3-beta` | `https://maven.neoforged.net/releases/` |
+| Curios API | `18.0.0-beta.2+26.4` | `https://maven.theillusivec4.top/` |
+| Trinkets Updated | `4.3.1+26.4` (`eu.pb4:trinkets`) | `https://maven.nucleoid.xyz/` |
 | JUnit 5 BOM | `5.14.5` | Maven Central |
 
 ## `1.21.1` -> `26.1.2` API Deltas
@@ -101,3 +112,17 @@ Curios Lantern Reborn maintains one dedicated Git branch per supported Minecraft
   - **Curios API (`16.0.1+26.2`)**: Verified `CuriosApi.getCuriosInventory`, `getStacksHandler("belt")`, `isVisible()`, `getRenders()`, and `getCosmeticStacks()` remain unchanged, with no built-in lantern renderer.
 - **Modded Tags**: Verified `26.2` JARs for `additionallanterns`, `arcanelanterns`, `auroraslanterns`, `mcwlights`, `betterend`, `betternether`, and `fetzisasiandeco`; dropped `supplementaries`, `hardcore_torches`, and `cyclic` (no `26.2` release).
 - **CI**: Extended `.github/workflows/release.yml` to run `./gradlew :common:test :fabric:test`.
+
+## `26.2` -> `26.4.1` API Deltas
+
+- **Vanilla Rendering (`PoseStack` / `AvatarRenderer` / `BlockModelResolver` / `ItemModelResolver`)**:
+  - `PoseStack#mulPose(Quaternionf)` was removed in `26.4`; migrated `LanternHipRenderer` to `poseStack.rotateDegrees(Axis, float)`.
+  - `AvatarRenderer#<init>`, `AvatarRenderer#extractRenderState`, `AvatarRenderState`, `EntityRendererProvider.Context#getBlockModelResolver`, `LivingEntityRenderer#itemModelResolver`, `BlockModelResolver#update`, `BlockModelRenderState#submit`, `ItemModelResolver#updateForLiving`, `ItemStackRenderState#submit`, `ClientAvatarState#getInterpolatedCloakX/Y/Z`, and `LanternBlock.HANGING` all remain source- and mixin-compatible.
+- **`pack.mcmeta`**: Updated dual-pack `min_format` / `max_format` to `[104, 0]` (client resource pack) through `[129, 0]` (server data pack) matching `26.4` `SharedConstants`.
+- **Metadata**:
+  - `neoforge.mods.toml`: Kept `iconFile = "icon.png"`, updated `neoforge = "[26.4,)"`, `minecraft = "[26.4,26.5)"`, and `curios = "[18.0.0-beta,)"` (using a `-beta` lower bound so Maven version range resolution accepts `18.0.0-beta.2+26.4` as well as stable `18.0.0+`).
+  - `fabric.mod.json`: Updated `fabricloader` to `">=0.19.0"`, `minecraft` to `"~26.4"`, and `trinkets_updated` to `">=4.3.0"`.
+- **Accessory Slot Providers**:
+  - **Trinkets Updated (`4.3.1+26.4`)**: Verified `TrinketsApi.getAttachment`, `DefaultTrinketSlots.LEGS_BELT`, `TrinketRenderLayer#extract` -> `LivingEntityTrinketAttachment#forEachVisible`, and bundled `assets/trinkets/trinkets/lantern.json` remain unchanged; `TrinketRenderLayerMixin` + `TrinketsLanternRenderFilter` stay active.
+  - **Curios API (`18.0.0-beta.2+26.4`)**: Verified `CuriosApi.getCuriosInventory`, `getStacksHandler("belt")`, `isVisible()`, `getRenders()`, and `getCosmeticStacks()` remain unchanged, with no built-in lantern renderer.
+- **Modded Tags**: Verified `26.4`/`26.4.1` JARs for `additionallanterns`, `arcanelanterns`, `auroraslanterns`, `betterend`, `betternether`, `reddensstonelantern` (`Redden's Stone Lantern Reconstructed`), and `skinned_lanterns` (`Skinned Lanterns` Fabric); dropped `mcwlights` and `fetzisasiandeco` (no `26.4`/`26.4.1` release).

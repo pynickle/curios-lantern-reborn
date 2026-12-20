@@ -155,12 +155,12 @@ public final class LanternHipRenderer {
 
             poseStack.pushPose();
             poseStack.translate(transform.x(), transform.y(), transform.z());
-            poseStack.mulPose(Axis.XP.rotationDegrees(180.0f));
+            poseStack.rotateDegrees(Axis.XP, 180.0f);
             if (swing.pitchXDeg() != 0.0f) {
-                poseStack.mulPose(Axis.XP.rotationDegrees(swing.pitchXDeg()));
+                poseStack.rotateDegrees(Axis.XP, swing.pitchXDeg());
             }
             if (swing.rollZDeg() != 0.0f) {
-                poseStack.mulPose(Axis.ZP.rotationDegrees(swing.rollZDeg()));
+                poseStack.rotateDegrees(Axis.ZP, swing.rollZDeg());
             }
             poseStack.scale(transform.scale(), transform.scale(), transform.scale());
 
