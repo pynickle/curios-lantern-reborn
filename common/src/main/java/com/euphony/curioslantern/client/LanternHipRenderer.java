@@ -9,10 +9,12 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.entity.ClientAvatarState;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.block.BlockModelRenderState;
 import net.minecraft.client.renderer.block.BlockModelResolver;
 import net.minecraft.client.renderer.block.model.BlockDisplayContext;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.item.ItemModelResolver;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Avatar;
@@ -21,6 +23,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayList;
@@ -44,8 +47,11 @@ public final class LanternHipRenderer {
             BlockModelResolver blockModelResolver,
             ItemModelResolver itemModelResolver
     ) {
-        HipLanternRenderState hipState = ((HipLanternRenderStateAccessor) renderState).curiosLantern$getHipLanternState();
-        hipState.clear();
+        HipLanternRenderStateAccessor accessor = (HipLanternRenderStateAccessor) renderState;
+        HipLanternRenderState existingState = accessor.curiosLantern$getHipLanternStateOrNull();
+        if (existingState != null) {
+            existingState.clear();
+        }
 
         CuriosLanternConfig config = CuriosLantern.config();
         if (renderState.isInvisible && config.hideWhenInvisible()) {
@@ -82,12 +88,13 @@ public final class LanternHipRenderer {
                 renderState.isCrouching
         );
 
+        HipLanternRenderState hipState = accessor.curiosLantern$getOrCreateHipLanternState();
         hipState.setSwing(computeSwing(entity, clientAvatarState, partialTicks, config.lanternSwing()));
 
         int activeCount = 0;
         for (int i = 0; i < mounts.size(); i++) {
             ItemStack stack = equipped.get(i).stack();
-            HipLanternRenderState.SlotState slot = hipState.slot(activeCount);
+            HipLanternRenderState.SlotState slot = hipState.getOrCreateSlot(activeCount);
             slot.clear();
             slot.setTransform(mounts.get(i).transform());
 
@@ -97,16 +104,20 @@ public final class LanternHipRenderer {
                 if (blockState.hasProperty(LanternBlock.HANGING)) {
                     blockState = blockState.setValue(LanternBlock.HANGING, true);
                 }
-                blockModelResolver.update(slot.blockState(), blockState, BLOCK_DISPLAY_CONTEXT);
-                if (!slot.blockState().isEmpty()) {
-                    slot.setRenderAsBlock(true);
-                    activeCount++;
-                    continue;
+                if (blockState.getRenderShape() != RenderShape.INVISIBLE) {
+                    BlockModelRenderState blockModelState = slot.getOrCreateBlockState();
+                    blockModelResolver.update(blockModelState, blockState, BLOCK_DISPLAY_CONTEXT);
+                    if (!blockModelState.isEmpty()) {
+                        slot.setRenderAsBlock(true);
+                        activeCount++;
+                        continue;
+                    }
                 }
             }
 
-            itemModelResolver.updateForLiving(slot.itemState(), stack, ItemDisplayContext.HEAD, entity);
-            if (!slot.itemState().isEmpty()) {
+            ItemStackRenderState itemRenderState = slot.getOrCreateItemState();
+            itemModelResolver.updateForLiving(itemRenderState, stack, ItemDisplayContext.HEAD, entity);
+            if (!itemRenderState.isEmpty()) {
                 slot.setRenderAsBlock(false);
                 activeCount++;
             } else {
@@ -126,14 +137,17 @@ public final class LanternHipRenderer {
             return;
         }
 
-        HipLanternRenderState hipState = ((HipLanternRenderStateAccessor) renderState).curiosLantern$getHipLanternState();
-        if (hipState.isEmpty()) {
+        HipLanternRenderState hipState = ((HipLanternRenderStateAccessor) renderState).curiosLantern$getHipLanternStateOrNull();
+        if (hipState == null || hipState.isEmpty()) {
             return;
         }
 
         PendulumSwingMath.SwingAngles swing = hipState.swing();
         for (int i = 0; i < hipState.activeCount(); i++) {
-            HipLanternRenderState.SlotState slot = hipState.slot(i);
+            HipLanternRenderState.SlotState slot = hipState.slotOrNull(i);
+            if (slot == null) {
+                continue;
+            }
             HipMountLayout.HipMountTransform transform = slot.transform();
             if (transform == null) {
                 continue;
@@ -151,22 +165,28 @@ public final class LanternHipRenderer {
             poseStack.scale(transform.scale(), transform.scale(), transform.scale());
 
             if (slot.renderAsBlock()) {
-                poseStack.translate(-0.5f, -0.5f, -0.5f);
-                slot.blockState().submit(
-                        poseStack,
-                        submitNodeCollector,
-                        lightCoords,
-                        OverlayTexture.NO_OVERLAY,
-                        renderState.outlineColor
-                );
+                BlockModelRenderState blockModelState = slot.blockStateOrNull();
+                if (blockModelState != null) {
+                    poseStack.translate(-0.5f, -0.5f, -0.5f);
+                    blockModelState.submit(
+                            poseStack,
+                            submitNodeCollector,
+                            lightCoords,
+                            OverlayTexture.NO_OVERLAY,
+                            renderState.outlineColor
+                    );
+                }
             } else {
-                slot.itemState().submit(
-                        poseStack,
-                        submitNodeCollector,
-                        lightCoords,
-                        OverlayTexture.NO_OVERLAY,
-                        renderState.outlineColor
-                );
+                ItemStackRenderState itemRenderState = slot.itemStateOrNull();
+                if (itemRenderState != null) {
+                    itemRenderState.submit(
+                            poseStack,
+                            submitNodeCollector,
+                            lightCoords,
+                            OverlayTexture.NO_OVERLAY,
+                            renderState.outlineColor
+                    );
+                }
             }
 
             poseStack.popPose();

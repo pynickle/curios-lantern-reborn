@@ -5,23 +5,41 @@ import net.minecraft.client.renderer.item.ItemStackRenderState;
 
 public final class HipLanternRenderState {
     public static final class SlotState {
-        private final BlockModelRenderState blockState = new BlockModelRenderState();
-        private final ItemStackRenderState itemState = new ItemStackRenderState();
+        private BlockModelRenderState blockState;
+        private ItemStackRenderState itemState;
         private boolean renderAsBlock;
         private HipMountLayout.HipMountTransform transform;
 
         public void clear() {
-            this.blockState.clear();
-            this.itemState.clear();
+            if (this.blockState != null) {
+                this.blockState.clear();
+            }
+            if (this.itemState != null) {
+                this.itemState.clear();
+            }
             this.renderAsBlock = false;
             this.transform = null;
         }
 
-        public BlockModelRenderState blockState() {
+        public BlockModelRenderState blockStateOrNull() {
             return this.blockState;
         }
 
-        public ItemStackRenderState itemState() {
+        public BlockModelRenderState getOrCreateBlockState() {
+            if (this.blockState == null) {
+                this.blockState = new BlockModelRenderState();
+            }
+            return this.blockState;
+        }
+
+        public ItemStackRenderState itemStateOrNull() {
+            return this.itemState;
+        }
+
+        public ItemStackRenderState getOrCreateItemState() {
+            if (this.itemState == null) {
+                this.itemState = new ItemStackRenderState();
+            }
             return this.itemState;
         }
 
@@ -46,21 +64,26 @@ public final class HipLanternRenderState {
     private int activeCount;
     private PendulumSwingMath.SwingAngles swing = PendulumSwingMath.SwingAngles.ZERO;
 
-    public HipLanternRenderState() {
-        for (int i = 0; i < this.slots.length; i++) {
-            this.slots[i] = new SlotState();
-        }
-    }
-
     public void clear() {
         for (int i = 0; i < this.activeCount; i++) {
-            this.slots[i].clear();
+            if (this.slots[i] != null) {
+                this.slots[i].clear();
+            }
         }
         this.activeCount = 0;
         this.swing = PendulumSwingMath.SwingAngles.ZERO;
     }
 
-    public SlotState slot(int index) {
+    public SlotState getOrCreateSlot(int index) {
+        SlotState slot = this.slots[index];
+        if (slot == null) {
+            slot = new SlotState();
+            this.slots[index] = slot;
+        }
+        return slot;
+    }
+
+    public SlotState slotOrNull(int index) {
         return this.slots[index];
     }
 

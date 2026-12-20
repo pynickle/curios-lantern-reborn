@@ -32,15 +32,16 @@ Verify `:fabric:remapJar` and `:neoforge:remapJar` emit zero `Cannot remap ...` 
 
 ## Modules & Common Layout
 
-- `common/`: Shared config, domain model, hip-mount layout, pendulum physics, shared client `RenderLayer`, data tags, localization, and JUnit 5 unit tests under `com.euphony.curioslantern`.
-- `fabric/`: `CuriosLanternFabric`, `CuriosLanternFabricClient`, `FabricPlatformHelper` (`META-INF/services`), Trinkets slot activation (`data/trinkets/entities/curios_lantern.json`), and Trinkets belt tag (`data/trinkets/tags/item/legs/belt.json`).
+- `common/`: Shared config, domain model, hip-mount layout, pendulum physics, shared client `RenderLayer` and client-only mixins (`curios_lantern.mixins.json`), data tags, localization, and JUnit 5 unit tests under `com.euphony.curioslantern`.
+- `fabric/`: `CuriosLanternFabric`, `CuriosLanternFabricClient`, `FabricPlatformHelper` (`META-INF/services`), Trinkets (`1.21.1`) / Trinkets Updated (`26.x`) slot activation (`data/trinkets/entities/curios_lantern.json`), and belt tag (`data/trinkets/tags/item/legs/belt.json`).
 - `neoforge/`: `CuriosLanternNeoForge`, dist-isolated `CuriosLanternNeoForgeClient` (`Dist.CLIENT`), `NeoForgePlatformHelper` (`META-INF/services`), Curios slot activation (`data/curios_lantern/curios/entities/curios_lantern.json`), and Curios belt tag (`data/curios/tags/item/belt.json`).
 
 | Package (`common`) | Responsibility |
 | --- | --- |
 | `config/` | `CuriosLanternConfig` (zero-dependency Gson JSON with normalization & atomic write). |
 | `model/` | `HipSide`, `SizeTier`, `WearableLanternTags`, and `SizeTierResolver`. |
-| `client/` | `HipMountLayout`, `PendulumSwingMath`, `LanternHipRenderer`, and `LanternHipRenderLayer` (strictly client-only for renderer classes; never load from server paths). |
+| `client/` | `HipMountLayout`, `PendulumSwingMath`, `HipLanternRenderState`, `HipLanternRenderStateAccessor`, `LanternHipRenderer`, and `LanternHipRenderLayer` (strictly client-only for renderer classes; never load from server paths). |
+| `mixin/client/` | Client-only render mixins (`AvatarRenderStateMixin`, `AvatarRendererMixin`) registered under `"client"` in `curios_lantern.mixins.json`. |
 | `platform/` | `CuriosLanternPlatform` `ServiceLoader` SPI and `Platform` static facade. |
 
 ## Vanilla Source Lookup
