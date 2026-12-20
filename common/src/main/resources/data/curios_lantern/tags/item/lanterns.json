@@ -275,10 +275,6 @@
       "required": false
     },
     {
-      "id": "supplementaries:redstone_lantern",
-      "required": false
-    },
-    {
       "id": "betterend:iron_bulb_lantern",
       "required": false
     },
@@ -680,42 +676,6 @@
     },
     {
       "id": "fetzisasiandeco:short_yellow_paper_lantern_nod",
-      "required": false
-    },
-    {
-      "id": "hardcore_torches:lit_lantern",
-      "required": false
-    },
-    {
-      "id": "hardcore_torches:lit_soul_lantern",
-      "required": false
-    },
-    {
-      "id": "hardcore_torches:unlit_lantern",
-      "required": false
-    },
-    {
-      "id": "hardcore_torches:unlit_soul_lantern",
-      "required": false
-    },
-    {
-      "id": "cyclic:copper_lantern",
-      "required": false
-    },
-    {
-      "id": "cyclic:copper_soul_lantern",
-      "required": false
-    },
-    {
-      "id": "cyclic:gold_lantern",
-      "required": false
-    },
-    {
-      "id": "cyclic:gold_soul_lantern",
-      "required": false
-    },
-    {
-      "id": "cyclic:netherite_lantern",
       "required": false
     }
   ]

@@ -13,26 +13,26 @@ displayURL = "https://github.com/pynickle/curios-lantern-reborn"
 description = '''
 Equip vanilla and modded lanterns on your hip with 3D hanging renders, movement-driven pendulum swing, and seamless dynamic lighting support.
 '''
-logoFile = "icon.png"
+iconFile = "icon.png"
 
 [[dependencies.curios_lantern]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.1,)"
+versionRange = "[26.2,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.curios_lantern]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.1,26.2)"
+versionRange = "[26.2,26.3)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.curios_lantern]]
 modId = "curios"
 type = "required"
-versionRange = "[15.0.0,)"
+versionRange = "[16.0.0,)"
 ordering = "AFTER"
 side = "BOTH"
 

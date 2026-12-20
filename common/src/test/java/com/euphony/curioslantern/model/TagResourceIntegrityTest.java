@@ -29,21 +29,24 @@ class TagResourceIntegrityTest {
             "data/curios_lantern/tags/item/medium_lanterns.json",
             "data/curios_lantern/tags/item/large_lanterns.json"
     );
-    private static final Set<String> UNSUPPORTED_26_1_NAMESPACES = Set.of(
+    private static final Set<String> UNSUPPORTED_26_2_NAMESPACES = Set.of(
             "skinnedlanterns",
             "suppsquared",
+            "supplementaries",
             "chipped",
             "quark",
             "twigs",
-            "reddensstonelantern"
+            "reddensstonelantern",
+            "hardcore_torches",
+            "cyclic"
     );
-    private static final Set<String> REMOVED_26_1_IDS = Set.of(
+    private static final Set<String> REMOVED_26_2_IDS = Set.of(
             "betterend:bulb_lantern",
             "#additionallanterns:normal_lanterns"
     );
 
     @Test
-    void commonSizeTierTagsAreValidUniqueAndContainOnly2612VerifiedIds() throws Exception {
+    void commonSizeTierTagsAreValidUniqueAndContainOnly262VerifiedIds() throws Exception {
         Set<String> seenAcrossAllTiers = new HashSet<>();
         List<String> standardIds = new ArrayList<>();
 
@@ -72,13 +75,13 @@ class TagResourceIntegrityTest {
 
                 assertTrue(RESOURCE_PATTERN.matcher(id).matches(),
                         () -> "Invalid resource ID in " + path + ": " + id);
-                assertFalse(REMOVED_26_1_IDS.contains(id),
-                        () -> "Removed 26.1.2 ID found in " + path + ": " + id);
+                assertFalse(REMOVED_26_2_IDS.contains(id),
+                        () -> "Removed 26.2 ID found in " + path + ": " + id);
 
                 String rawId = id.startsWith("#") ? id.substring(1) : id;
                 String namespace = rawId.substring(0, rawId.indexOf(':'));
-                assertFalse(UNSUPPORTED_26_1_NAMESPACES.contains(namespace),
-                        () -> "Unsupported 26.1.2 mod namespace found in " + path + ": " + id);
+                assertFalse(UNSUPPORTED_26_2_NAMESPACES.contains(namespace),
+                        () -> "Unsupported 26.2 mod namespace found in " + path + ": " + id);
 
                 assertTrue(seenInFile.add(id),
                         () -> "Duplicate entry in " + path + ": " + id);
