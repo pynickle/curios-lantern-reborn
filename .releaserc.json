@@ -1,6 +1,6 @@
 {
   "branches": [
-    "master"
+    "mc-26.1.2"
   ],
   "plugins": [
     [
@@ -18,13 +18,13 @@
         "preset": "conventionalcommits",
         "presetConfig": {
           "types": [
-            { "type": "feat", "section": "✨ Features" },
+            { "type": "feat", "section": "�?Features" },
             { "type": "fix", "section": "🐛 Bug Fixes" },
             { "type": "docs", "section": "📚 Documentation" },
             { "type": "style", "section": "💄 Style Improvements" },
             { "type": "ref", "section": "♻️ Code Refactoring" },
-            { "type": "perf", "section": "⚡ Performance Improvements" },
-            { "type": "test", "section": "✅ Tests" },
+            { "type": "perf", "section": "�?Performance Improvements" },
+            { "type": "test", "section": "�?Tests" },
             { "type": "build", "section": "📦 Build System" },
             { "type": "ci", "section": "👷 CI/CD" },
             { "type": "chore", "section": "🔧 Miscellaneous Changes" },
