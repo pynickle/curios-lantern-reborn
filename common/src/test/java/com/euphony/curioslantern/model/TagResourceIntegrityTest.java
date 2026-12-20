@@ -29,9 +29,21 @@ class TagResourceIntegrityTest {
             "data/curios_lantern/tags/item/medium_lanterns.json",
             "data/curios_lantern/tags/item/large_lanterns.json"
     );
+    private static final Set<String> UNSUPPORTED_26_1_NAMESPACES = Set.of(
+            "skinnedlanterns",
+            "suppsquared",
+            "chipped",
+            "quark",
+            "twigs",
+            "reddensstonelantern"
+    );
+    private static final Set<String> REMOVED_26_1_IDS = Set.of(
+            "betterend:bulb_lantern",
+            "#additionallanterns:normal_lanterns"
+    );
 
     @Test
-    void commonSizeTierTagsAreValidUniqueAndContainNoDeadSkinnedLanternsIds() throws Exception {
+    void commonSizeTierTagsAreValidUniqueAndContainOnly2612VerifiedIds() throws Exception {
         Set<String> seenAcrossAllTiers = new HashSet<>();
         List<String> standardIds = new ArrayList<>();
 
@@ -60,14 +72,19 @@ class TagResourceIntegrityTest {
 
                 assertTrue(RESOURCE_PATTERN.matcher(id).matches(),
                         () -> "Invalid resource ID in " + path + ": " + id);
-                assertFalse(id.contains("skinnedlanterns:"),
-                        () -> "Dead skinnedlanterns ID found in " + path + ": " + id);
+                assertFalse(REMOVED_26_1_IDS.contains(id),
+                        () -> "Removed 26.1.2 ID found in " + path + ": " + id);
+
+                String rawId = id.startsWith("#") ? id.substring(1) : id;
+                String namespace = rawId.substring(0, rawId.indexOf(':'));
+                assertFalse(UNSUPPORTED_26_1_NAMESPACES.contains(namespace),
+                        () -> "Unsupported 26.1.2 mod namespace found in " + path + ": " + id);
+
                 assertTrue(seenInFile.add(id),
                         () -> "Duplicate entry in " + path + ": " + id);
                 assertTrue(seenAcrossAllTiers.add(id),
                         () -> "Duplicate entry across size tier tags: " + id);
 
-                String rawId = id.startsWith("#") ? id.substring(1) : id;
                 if (!rawId.startsWith("minecraft:")) {
                     assertTrue(optional,
                             () -> "Modded tag entry must be optional (required=false) in " + path + ": " + id);
@@ -78,8 +95,8 @@ class TagResourceIntegrityTest {
             }
         }
 
-        assertTrue(standardIds.contains("minecraft:lantern"), "lanterns.json must contain minecraft:lantern");
-        assertTrue(standardIds.contains("minecraft:soul_lantern"), "lanterns.json must contain minecraft:soul_lantern");
+        assertTrue(standardIds.contains("#minecraft:lanterns"),
+                "lanterns.json must contain #minecraft:lanterns to cover vanilla lanterns and copper lantern variants");
     }
 
     @Test
@@ -108,6 +125,17 @@ class TagResourceIntegrityTest {
 
         assertFalse(enUs.keySet().isEmpty(), "en_us.json must not be empty");
         assertEquals(enUs.keySet(), zhCn.keySet(), "en_us.json and zh_cn.json keys must match");
+    }
+
+    @Test
+    void mixinConfigTargetsClientOnlyRenderMixins() throws Exception {
+        JsonObject mixinConfig = parseClasspathJson("curios_lantern.mixins.json");
+        assertEquals("JAVA_25", mixinConfig.get("compatibilityLevel").getAsString());
+        assertEquals(0, mixinConfig.getAsJsonArray("mixins").size(),
+                "Server/common mixins array must stay empty so renderer mixins stay client-only");
+        JsonArray clientMixins = mixinConfig.getAsJsonArray("client");
+        assertTrue(containsString(clientMixins, "client.AvatarRenderStateMixin"));
+        assertTrue(containsString(clientMixins, "client.AvatarRendererMixin"));
     }
 
     private static void assertReferencesAllTiers(JsonArray values) {

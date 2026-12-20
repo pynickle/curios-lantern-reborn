@@ -32,7 +32,11 @@ public final class NeoForgePlatformHelper implements CuriosLanternPlatform {
             return List.of();
         }
         ICurioStacksHandler beltHandler = optionalBelt.get();
+        if (!beltHandler.isVisible()) {
+            return List.of();
+        }
         IDynamicStackHandler stacks = beltHandler.getStacks();
+        IDynamicStackHandler cosmeticStacks = beltHandler.getCosmeticStacks();
         NonNullList<Boolean> renders = beltHandler.getRenders();
 
         int slotCount = stacks.getSlots();
@@ -42,7 +46,10 @@ public final class NeoForgePlatformHelper implements CuriosLanternPlatform {
             if (!visible) {
                 continue;
             }
-            ItemStack stack = stacks.getStackInSlot(i);
+            ItemStack cosmetic = (cosmeticStacks != null && i < cosmeticStacks.getSlots())
+                    ? cosmeticStacks.getStackInSlot(i)
+                    : ItemStack.EMPTY;
+            ItemStack stack = !cosmetic.isEmpty() ? cosmetic : stacks.getStackInSlot(i);
             if (!stack.isEmpty()) {
                 items.add(stack);
             }

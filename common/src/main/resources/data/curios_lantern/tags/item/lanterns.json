@@ -1,8 +1,7 @@
 {
   "replace": false,
   "values": [
-    "minecraft:lantern",
-    "minecraft:soul_lantern",
+    "#minecraft:lanterns",
     {
       "id": "#additionallanterns:amethyst_lanterns",
       "required": false
@@ -92,10 +91,6 @@
       "required": false
     },
     {
-      "id": "#additionallanterns:normal_lanterns",
-      "required": false
-    },
-    {
       "id": "#additionallanterns:normal_nether_bricks_lanterns",
       "required": false
     },
@@ -141,6 +136,42 @@
     },
     {
       "id": "#additionallanterns:stone_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:vanilla_copper_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:vanilla_exposed_copper_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:vanilla_iron_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:vanilla_oxidized_copper_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:vanilla_waxed_copper_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:vanilla_waxed_exposed_copper_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:vanilla_waxed_oxidized_copper_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:vanilla_waxed_weathered_copper_lanterns",
+      "required": false
+    },
+    {
+      "id": "#additionallanterns:vanilla_weathered_copper_lanterns",
       "required": false
     },
     {
@@ -245,38 +276,6 @@
     },
     {
       "id": "supplementaries:redstone_lantern",
-      "required": false
-    },
-    {
-      "id": "suppsquared:brass_lantern",
-      "required": false
-    },
-    {
-      "id": "suppsquared:copper_lantern",
-      "required": false
-    },
-    {
-      "id": "suppsquared:crimson_lantern",
-      "required": false
-    },
-    {
-      "id": "#chipped:lantern",
-      "required": false
-    },
-    {
-      "id": "#chipped:soul_lantern",
-      "required": false
-    },
-    {
-      "id": "#chipped:special_lantern",
-      "required": false
-    },
-    {
-      "id": "#chipped:special_soul_lantern",
-      "required": false
-    },
-    {
-      "id": "betterend:bulb_lantern",
       "required": false
     },
     {
@@ -681,22 +680,6 @@
     },
     {
       "id": "fetzisasiandeco:short_yellow_paper_lantern_nod",
-      "required": false
-    },
-    {
-      "id": "reddensstonelantern:mini_stone_lantern_dark",
-      "required": false
-    },
-    {
-      "id": "reddensstonelantern:mini_stone_lantern_light",
-      "required": false
-    },
-    {
-      "id": "reddensstonelantern:small_stone_lantern_dark",
-      "required": false
-    },
-    {
-      "id": "reddensstonelantern:small_stone_lantern_light",
       "required": false
     },
     {

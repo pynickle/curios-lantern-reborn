@@ -28,7 +28,7 @@ Curios Lantern Reborn maintains one dedicated Git branch per supported Minecraft
 | Minecraft | NeoForge Slot Provider | Fabric Slot Provider | Vanilla Lanterns Tag |
 | --- | --- | --- | --- |
 | `1.21.1` | Curios API (`9.6.1+1.21.1`) | Trinkets (`3.10.0`) | `minecraft:lantern`, `minecraft:soul_lantern` |
-| `26.1.2` | Curios API (`26.1.2`) | Trinkets Updated (`26.1.2`) | `#minecraft:lanterns` (includes copper lanterns) |
+| `26.1.2` | Curios API (`15.0.1+26.1.2`) | Trinkets Updated (`4.0.1+26.1`) | `#minecraft:lanterns` (includes copper lanterns) |
 | `26.2` | Curios API (`26.2`) | Trinkets Updated (`26.2`) | `#minecraft:lanterns` |
 | `26.4`–`26.4.1` | Curios API (`26.4`) | Trinkets Updated (`26.4`) | `#minecraft:lanterns` |
 
@@ -44,11 +44,33 @@ Curios Lantern Reborn maintains one dedicated Git branch per supported Minecraft
 | Trinkets | `3.10.0` | `https://maven.terraformersmc.com/` (+ `https://maven.ladysnake.org/releases`) |
 | JUnit 5 BOM | `5.14.5` | Maven Central |
 
-## Forward Porting Notes (`1.21.1` -> `26.x`)
+## Verified `26.1.2` Dependency Versions
+
+| Dependency | Version | Repository |
+| --- | --- | --- |
+| Fabric Loader | `0.20.1` | `https://maven.fabricmc.net/` |
+| Fabric API | `0.155.5+26.1.2` | `https://maven.fabricmc.net/` |
+| NeoForge | `26.1.2.130` | `https://maven.neoforged.net/releases/` |
+| Curios API | `15.0.1+26.1.2` | `https://maven.theillusivec4.top/` |
+| Trinkets Updated | `4.0.1+26.1` (`eu.pb4:trinkets`) | `https://maven.nucleoid.xyz/` |
+| JUnit 5 BOM | `5.14.5` | Maven Central |
+
+## `1.21.1` -> `26.1.2` API Deltas
 
 - **Identifiers**: `ResourceLocation` -> `Identifier` (`Identifier.fromNamespaceAndPath`).
-- **Rendering**: Migrate `LanternHipRenderLayer` from `LivingEntity` direct rendering (`PoseStack`, `MultiBufferSource`) to `AvatarRenderState` / `HumanoidRenderState` + `SubmitNodeCollector` (`extractRenderState` attaches equipped `Wearable Lantern` snapshots onto render state).
-- **Fabric Slot Provider**: Switch from `dev.emi:trinkets` (`5aaWibi9` / `341284`) to **Trinkets Updated** (`1509777` on CurseForge) and update `.releaserc.json` Fabric dependencies accordingly.
-- **Vanilla Lanterns**: Include `#minecraft:lanterns` in `data/curios_lantern/tags/item/lanterns.json` on `26.x` to cover all copper lantern variants automatically.
-- **`pack.mcmeta`**: Replace `pack_format` (`34`) with `min_format` / `max_format` (`[84, 0]` on `26.1.2`, `[88, 0]` on `26.2`, `[104, 0]` on `26.4`).
-- **Gradle / Shadow**: Switch to Gradle `9.9.3`, `dev.architectury.loom-no-remap` `1.17-SNAPSHOT`, `architectury-plugin` `3.5-SNAPSHOT`, `com.gradleup.shadow` `9.6.1`, and standard `implementation` dependencies.
+- **Player Rendering (`AvatarRenderer` / `AvatarRenderState` / `SubmitNodeCollector`)**:
+  - `PlayerRenderer` was generalized to `AvatarRenderer<AvatarlikeEntity extends Avatar & ClientAvatarEntity>` with `AvatarRenderState`.
+  - `RenderLayer.render(...)` became `RenderLayer.submit(PoseStack, SubmitNodeCollector, int, AvatarRenderState, float, float)` without direct entity access.
+  - Client-only `AvatarRenderStateMixin` attaches a reusable `HipLanternRenderState` (holding pooled `BlockModelRenderState` and `ItemStackRenderState` slots + `PendulumSwingMath.SwingAngles`), populated during `AvatarRenderer.extractRenderState` via `AvatarRendererMixin` using `EntityRendererProvider.Context#getBlockModelResolver()`, `LivingEntityRenderer#itemModelResolver`, and `ClientAvatarState#getInterpolatedCloakX/Y/Z(partialTicks)`.
+  - `BlockModelResolver#update` + `BlockModelRenderState#submit` uniformly handles both standard `LanternBlock`s (with `HANGING = true`) and multipart blockstate lanterns, falling back to `ItemModelResolver#updateForLiving` + `ItemStackRenderState#submit` for non-block items.
+- **Fabric Slot Provider (Trinkets Updated `4.0.1+26.1`)**:
+  - Mod ID changed from `trinkets` (`5aaWibi9` / `341284`) to `trinkets_updated` (`XaT8sLP6` / `1509777`, Maven `eu.pb4:trinkets` on `https://maven.nucleoid.xyz/`).
+  - Java API moved from `dev.emi.trinkets.api` to `eu.pb4.trinkets.api` (`TrinketsApi.getAttachment(entity)`, `attachment.getInventory(DefaultTrinketSlots.LEGS_BELT)`, per-slot `isVisible(i)`, and cosmetic slots via `getCosmeticItem(i)`).
+  - Data paths (`data/trinkets/entities/curios_lantern.json` and `data/trinkets/tags/item/legs/belt.json`) remain unchanged.
+- **NeoForge Slot Provider (Curios `15.0.1+26.1.2`)**:
+  - `CuriosApi.getCuriosInventory(entity)`, `getStacksHandler("belt")`, `isVisible()`, `getRenders()`, and `getCosmeticStacks()` remain source-compatible; data paths (`data/curios_lantern/curios/entities/curios_lantern.json` and `data/curios/tags/item/belt.json`) remain unchanged.
+- **Vanilla & Modded Tags**:
+  - Replaced explicit `minecraft:lantern` / `minecraft:soul_lantern` with `#minecraft:lanterns` (automatically covering all 8 vanilla Copper Lantern variants).
+  - Updated `additionallanterns` tags (`vanilla_*_lanterns` added, `normal_lanterns` removed), removed dead `betterend:bulb_lantern`, and dropped mods without a `26.1.2` release (`suppsquared`, `chipped`, `quark`, `twigs`, `reddensstonelantern`).
+- **`pack.mcmeta`**: Replaced `pack_format` (`34`) with `min_format` / `max_format` (`[84, 0]` on `26.1.2`; future targets `[88, 0]` on `26.2`, `[104, 0]` on `26.4`).
+- **Gradle / Loom / Shadow**: Switched to Java 25, Gradle `9.9.3`, `dev.architectury.loom-no-remap` `1.17-SNAPSHOT`, `architectury-plugin` `3.5-SNAPSHOT`, `com.gradleup.shadow` `9.6.1`, standard `implementation` dependencies, and `archivesName = rootProject.archives_name` producing `${loader}/build/libs/curios_lantern_reborn-${version}.jar`.

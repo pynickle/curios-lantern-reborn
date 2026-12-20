@@ -7,16 +7,15 @@ import com.euphony.curioslantern.model.SizeTierResolver;
 import com.euphony.curioslantern.platform.Platform;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.block.BlockRenderDispatcher;
-import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.entity.ClientAvatarState;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.block.BlockModelResolver;
+import net.minecraft.client.renderer.block.model.BlockDisplayContext;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.MultiPartBakedModel;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -29,21 +28,27 @@ import java.util.List;
 import java.util.Optional;
 
 public final class LanternHipRenderer {
+    public static final BlockDisplayContext BLOCK_DISPLAY_CONTEXT = BlockDisplayContext.create();
+
     private LanternHipRenderer() {
     }
 
     private record EquippedLantern(ItemStack stack, SizeTier tier) {
     }
 
-    public static void renderEquippedLanterns(
-            LivingEntity entity,
-            PoseStack poseStack,
-            MultiBufferSource bufferSource,
-            int packedLight,
-            float partialTicks
+    public static void extractRenderState(
+            Avatar entity,
+            ClientAvatarState clientAvatarState,
+            AvatarRenderState renderState,
+            float partialTicks,
+            BlockModelResolver blockModelResolver,
+            ItemModelResolver itemModelResolver
     ) {
+        HipLanternRenderState hipState = ((HipLanternRenderStateAccessor) renderState).curiosLantern$getHipLanternState();
+        hipState.clear();
+
         CuriosLanternConfig config = CuriosLantern.config();
-        if (entity.isInvisible() && config.hideWhenInvisible()) {
+        if (renderState.isInvisible && config.hideWhenInvisible()) {
             return;
         }
 
@@ -74,32 +79,103 @@ public final class LanternHipRenderer {
         List<HipMountLayout.HipMount> mounts = HipMountLayout.computeMounts(
                 tiers,
                 config.hipSide(),
-                entity.isCrouching()
+                renderState.isCrouching
         );
 
-        PendulumSwingMath.SwingAngles swing = computeSwing(entity, partialTicks, config.lanternSwing());
+        hipState.setSwing(computeSwing(entity, clientAvatarState, partialTicks, config.lanternSwing()));
 
-        Minecraft minecraft = Minecraft.getInstance();
-        ItemRenderer itemRenderer = minecraft.getItemRenderer();
-        BlockRenderDispatcher blockRenderer = minecraft.getBlockRenderer();
-
+        int activeCount = 0;
         for (int i = 0; i < mounts.size(); i++) {
-            renderSingleLantern(
-                    entity,
-                    equipped.get(i).stack(),
-                    mounts.get(i).transform(),
-                    swing,
-                    poseStack,
-                    bufferSource,
-                    packedLight,
-                    itemRenderer,
-                    blockRenderer
-            );
+            ItemStack stack = equipped.get(i).stack();
+            HipLanternRenderState.SlotState slot = hipState.slot(activeCount);
+            slot.clear();
+            slot.setTransform(mounts.get(i).transform());
+
+            Block block = Block.byItem(stack.getItem());
+            if (block != Blocks.AIR) {
+                BlockState blockState = block.defaultBlockState();
+                if (blockState.hasProperty(LanternBlock.HANGING)) {
+                    blockState = blockState.setValue(LanternBlock.HANGING, true);
+                }
+                blockModelResolver.update(slot.blockState(), blockState, BLOCK_DISPLAY_CONTEXT);
+                if (!slot.blockState().isEmpty()) {
+                    slot.setRenderAsBlock(true);
+                    activeCount++;
+                    continue;
+                }
+            }
+
+            itemModelResolver.updateForLiving(slot.itemState(), stack, ItemDisplayContext.HEAD, entity);
+            if (!slot.itemState().isEmpty()) {
+                slot.setRenderAsBlock(false);
+                activeCount++;
+            } else {
+                slot.clear();
+            }
+        }
+        hipState.setActiveCount(activeCount);
+    }
+
+    public static void submitEquippedLanterns(
+            AvatarRenderState renderState,
+            PoseStack poseStack,
+            SubmitNodeCollector submitNodeCollector,
+            int lightCoords
+    ) {
+        if (renderState.isInvisible && CuriosLantern.config().hideWhenInvisible()) {
+            return;
+        }
+
+        HipLanternRenderState hipState = ((HipLanternRenderStateAccessor) renderState).curiosLantern$getHipLanternState();
+        if (hipState.isEmpty()) {
+            return;
+        }
+
+        PendulumSwingMath.SwingAngles swing = hipState.swing();
+        for (int i = 0; i < hipState.activeCount(); i++) {
+            HipLanternRenderState.SlotState slot = hipState.slot(i);
+            HipMountLayout.HipMountTransform transform = slot.transform();
+            if (transform == null) {
+                continue;
+            }
+
+            poseStack.pushPose();
+            poseStack.translate(transform.x(), transform.y(), transform.z());
+            poseStack.mulPose(Axis.XP.rotationDegrees(180.0f));
+            if (swing.pitchXDeg() != 0.0f) {
+                poseStack.mulPose(Axis.XP.rotationDegrees(swing.pitchXDeg()));
+            }
+            if (swing.rollZDeg() != 0.0f) {
+                poseStack.mulPose(Axis.ZP.rotationDegrees(swing.rollZDeg()));
+            }
+            poseStack.scale(transform.scale(), transform.scale(), transform.scale());
+
+            if (slot.renderAsBlock()) {
+                poseStack.translate(-0.5f, -0.5f, -0.5f);
+                slot.blockState().submit(
+                        poseStack,
+                        submitNodeCollector,
+                        lightCoords,
+                        OverlayTexture.NO_OVERLAY,
+                        renderState.outlineColor
+                );
+            } else {
+                slot.itemState().submit(
+                        poseStack,
+                        submitNodeCollector,
+                        lightCoords,
+                        OverlayTexture.NO_OVERLAY,
+                        renderState.outlineColor
+                );
+            }
+
+            poseStack.popPose();
         }
     }
 
     private static PendulumSwingMath.SwingAngles computeSwing(
-            LivingEntity entity,
+            Avatar entity,
+            ClientAvatarState clientAvatarState,
             float partialTicks,
             boolean swingEnabled
     ) {
@@ -110,13 +186,13 @@ public final class LanternHipRenderer {
         double dx;
         double dy;
         double dz;
-        if (entity instanceof Player player) {
-            dx = Mth.lerp(partialTicks, player.xCloakO, player.xCloak)
-                    - Mth.lerp(partialTicks, player.xo, player.getX());
-            dy = Mth.lerp(partialTicks, player.yCloakO, player.yCloak)
-                    - Mth.lerp(partialTicks, player.yo, player.getY());
-            dz = Mth.lerp(partialTicks, player.zCloakO, player.zCloak)
-                    - Mth.lerp(partialTicks, player.zo, player.getZ());
+        if (clientAvatarState != null) {
+            dx = clientAvatarState.getInterpolatedCloakX(partialTicks)
+                    - Mth.lerp((double) partialTicks, entity.xo, entity.getX());
+            dy = clientAvatarState.getInterpolatedCloakY(partialTicks)
+                    - Mth.lerp((double) partialTicks, entity.yo, entity.getY());
+            dz = clientAvatarState.getInterpolatedCloakZ(partialTicks)
+                    - Mth.lerp((double) partialTicks, entity.zo, entity.getZ());
         } else {
             dx = entity.xo - entity.getX();
             dy = entity.yo - entity.getY();
@@ -125,73 +201,5 @@ public final class LanternHipRenderer {
 
         float bodyYawDeg = Mth.rotLerp(partialTicks, entity.yBodyRotO, entity.yBodyRot);
         return PendulumSwingMath.compute(true, dx, dy, dz, bodyYawDeg);
-    }
-
-    private static void renderSingleLantern(
-            LivingEntity entity,
-            ItemStack stack,
-            HipMountLayout.HipMountTransform transform,
-            PendulumSwingMath.SwingAngles swing,
-            PoseStack poseStack,
-            MultiBufferSource bufferSource,
-            int packedLight,
-            ItemRenderer itemRenderer,
-            BlockRenderDispatcher blockRenderer
-    ) {
-        poseStack.pushPose();
-        poseStack.translate(transform.x(), transform.y(), transform.z());
-        poseStack.mulPose(Axis.XP.rotationDegrees(180.0f));
-        if (swing.pitchXDeg() != 0.0f) {
-            poseStack.mulPose(Axis.XP.rotationDegrees(swing.pitchXDeg()));
-        }
-        if (swing.rollZDeg() != 0.0f) {
-            poseStack.mulPose(Axis.ZP.rotationDegrees(swing.rollZDeg()));
-        }
-        poseStack.scale(transform.scale(), transform.scale(), transform.scale());
-
-        Block block = Block.byItem(stack.getItem());
-        if (block != Blocks.AIR) {
-            BlockState state = block.defaultBlockState();
-            if (state.hasProperty(LanternBlock.HANGING)) {
-                state = state.setValue(LanternBlock.HANGING, true);
-            }
-            BakedModel lanternModel = blockRenderer.getBlockModel(state);
-            if (lanternModel instanceof MultiPartBakedModel) {
-                poseStack.translate(-0.5f, -0.5f, -0.5f);
-                blockRenderer.renderSingleBlock(
-                        state,
-                        poseStack,
-                        bufferSource,
-                        packedLight,
-                        OverlayTexture.NO_OVERLAY
-                );
-            } else {
-                itemRenderer.render(
-                        stack,
-                        ItemDisplayContext.HEAD,
-                        false,
-                        poseStack,
-                        bufferSource,
-                        packedLight,
-                        OverlayTexture.NO_OVERLAY,
-                        lanternModel
-                );
-            }
-        } else {
-            itemRenderer.renderStatic(
-                    entity,
-                    stack,
-                    ItemDisplayContext.HEAD,
-                    false,
-                    poseStack,
-                    bufferSource,
-                    entity.level(),
-                    packedLight,
-                    OverlayTexture.NO_OVERLAY,
-                    entity.getId()
-            );
-        }
-
-        poseStack.popPose();
     }
 }

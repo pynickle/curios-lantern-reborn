@@ -45,10 +45,10 @@
     [
       "semantic-release-minecraft",
       {
-        "game_versions": ["1.21.1"],
+        "game_versions": ["26.1", "26.1.1", "26.1.2"],
         "mod_loaders": "${ loader }",
-        "display_name": "[${ name } 1.21.1] ${ nextRelease.version }",
-        "glob": "${ loader }/build/libs/curios_lantern_reborn-${ loader }-${ nextRelease.version }.jar",
+        "display_name": "[${ name } 26.1.2] ${ nextRelease.version }",
+        "glob": "${ loader }/build/libs/curios_lantern_reborn-${ nextRelease.version }.jar",
         "verify_files_in_prepare": true,
         "dependencies": [
           {
@@ -70,9 +70,9 @@
                 "type": "required"
               },
               {
-                "slug": "trinkets",
-                "curseforge_project_id": "341284",
-                "modrinth_project_id": "5aaWibi9",
+                "slug": "trinkets-updated",
+                "curseforge_project_id": "1509777",
+                "modrinth_project_id": "XaT8sLP6",
                 "type": "required"
               }
             ]
@@ -92,7 +92,7 @@
         ],
         "curseforge": {
           "project_id": "1888838",
-          "java_versions": 21,
+          "java_versions": 25,
           "environments": ["client", "server"]
         },
         "modrinth": {

@@ -2,7 +2,7 @@ package com.euphony.curioslantern.model;
 
 import com.euphony.curioslantern.CuriosLantern;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
@@ -15,6 +15,6 @@ public final class WearableLanternTags {
     }
 
     private static TagKey<Item> itemTag(String path) {
-        return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(CuriosLantern.MOD_ID, path));
+        return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(CuriosLantern.MOD_ID, path));
     }
 }

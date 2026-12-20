@@ -24,12 +24,15 @@
       "com.euphony.curioslantern.fabric.client.CuriosLanternFabricClient"
     ]
   },
+  "mixins": [
+    "curios_lantern.mixins.json"
+  ],
   "depends": {
-    "fabricloader": ">=0.16.13",
-    "minecraft": "1.21.1",
-    "java": ">=21",
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~26.1",
+    "java": ">=25",
     "fabric-api": "*",
-    "trinkets": ">=3.10.0"
+    "trinkets_updated": ">=4.0.0"
   },
   "suggests": {
     "lambdynamiclights": "*"

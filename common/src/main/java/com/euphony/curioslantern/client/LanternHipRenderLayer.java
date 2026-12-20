@@ -1,30 +1,26 @@
 package com.euphony.curioslantern.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.model.EntityModel;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.model.player.PlayerModel;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 
-public class LanternHipRenderLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
-    public LanternHipRenderLayer(RenderLayerParent<T, M> parent) {
+public class LanternHipRenderLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
+    public LanternHipRenderLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent) {
         super(parent);
     }
 
     @Override
-    public void render(
+    public void submit(
             PoseStack poseStack,
-            MultiBufferSource bufferSource,
-            int packedLight,
-            T entity,
-            float limbSwing,
-            float limbSwingAmount,
-            float partialTicks,
-            float ageInTicks,
-            float netHeadYaw,
-            float headPitch
+            SubmitNodeCollector submitNodeCollector,
+            int lightCoords,
+            AvatarRenderState state,
+            float yRot,
+            float xRot
     ) {
-        LanternHipRenderer.renderEquippedLanterns(entity, poseStack, bufferSource, packedLight, partialTicks);
+        LanternHipRenderer.submitEquippedLanterns(state, poseStack, submitNodeCollector, lightCoords);
     }
 }
